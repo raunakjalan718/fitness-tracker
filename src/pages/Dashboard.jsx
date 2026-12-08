@@ -186,13 +186,13 @@ export default function Dashboard() {
             <p className="text-sm text-text-muted mt-1">{getDailyMotivation()}</p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
             {!isDemoMode && (
               <button
                 type="button"
                 onClick={handleLoadSupabaseDemo}
                 disabled={seeding}
-                className="inline-flex items-center gap-2 rounded-full bg-bg-surface hover:bg-bg-elevated border border-white/15 px-4 py-2.5 text-xs sm:text-sm font-semibold text-white transition-all disabled:opacity-60"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-bg-surface hover:bg-bg-elevated border border-white/15 px-4 py-2.5 text-xs sm:text-sm font-semibold text-white transition-all disabled:opacity-60"
               >
                 <Database className="w-4 h-4 text-accent" />
                 {seeding ? 'Loading Sample Data...' : 'Load demo data into my account'}
@@ -200,7 +200,7 @@ export default function Dashboard() {
             )}
             <Link
               to="/log"
-              className="inline-flex items-center gap-2 rounded-full bg-accent hover:bg-accent-light px-6 py-3 text-sm font-bold text-white shadow-accent-soft transition-all hover:scale-[1.03]"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-accent hover:bg-accent-light px-6 py-3 text-sm font-bold text-white shadow-accent-soft transition-all hover:scale-[1.03]"
             >
               <PlusCircle className="w-4 h-4" />
               Log Today’s Activity &amp; Diet
@@ -247,7 +247,7 @@ export default function Dashboard() {
         ) : (
           <>
             {/* Top 6 Stat Cards */}
-            <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-4">
+            <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-3 sm:gap-4">
               <StatCard
                 label="Burned Today"
                 value={suggestions.caloriesBurned}

@@ -165,9 +165,11 @@ export default function Sidebar() {
       </aside>
 
       {/* Mobile Top Bar */}
-      <div className="md:hidden fixed top-0 inset-x-0 z-30 h-14 bg-bg-surface/90 backdrop-blur-xl border-b border-white/10 px-4 flex items-center justify-between">
-        <Link to="/" className="flex items-center gap-1.5">
-          <Zap className="w-5 h-5 text-accent fill-accent" />
+      <div className="md:hidden fixed top-0 inset-x-0 z-30 h-14 bg-[#111317]/90 backdrop-blur-xl border-b border-white/10 px-4 flex items-center justify-between">
+        <Link to="/" className="flex items-center gap-2">
+          <span className="w-8 h-8 rounded-xl bg-accent/15 border border-accent/30 flex items-center justify-center">
+            <Zap className="w-4 h-4 text-accent fill-accent" />
+          </span>
           <span className="font-heading font-black text-base text-white tracking-wider">
             FFL
           </span>
@@ -176,37 +178,59 @@ export default function Sidebar() {
         <div className="flex items-center gap-2">
           {isDemoMode && (
             <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-accent/15 text-accent-light border border-accent/30">
-              Demo Mode
+              <span className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse" />
+              Demo
             </span>
           )}
+          <Link
+            to="/profile"
+            aria-label="Open profile"
+            className="w-8 h-8 rounded-full bg-accent text-white font-heading font-bold text-[11px] flex items-center justify-center shadow-accent-soft"
+          >
+            {initials}
+          </Link>
           <button
             type="button"
             onClick={handleLogout}
             aria-label="Logout"
-            className="w-9 h-9 rounded-full bg-bg-elevated text-text-muted hover:text-white flex items-center justify-center"
+            className="w-9 h-9 rounded-full bg-bg-elevated border border-white/10 text-text-muted hover:text-red-400 flex items-center justify-center transition-colors active:scale-95"
           >
             <LogOut className="w-4 h-4" />
           </button>
         </div>
       </div>
 
-      {/* Mobile Bottom Tab Bar */}
+      {/* Mobile Floating Glass Bottom Tab Dock */}
       <nav
         aria-label="Mobile Bottom Navigation"
-        className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-bg-surface/95 backdrop-blur-xl border-t border-white/10 px-2 py-1.5 flex items-center justify-around"
+        className="md:hidden fixed bottom-3 inset-x-3 z-40 rounded-2xl bg-[#15181D]/92 backdrop-blur-2xl border border-white/15 px-2 py-1.5 shadow-[0_14px_38px_rgba(0,0,0,0.7)] flex items-center justify-around"
       >
         {NAV_ITEMS.map(({ to, label, icon: Icon }) => (
           <NavLink
             key={to}
             to={to}
             className={({ isActive }) =>
-              `flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-xl text-[11px] font-semibold transition-colors min-w-[64px] ${
-                isActive ? 'text-accent' : 'text-text-muted hover:text-white'
+              `flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-xl text-[11px] font-semibold transition-all active:scale-95 min-w-[66px] ${
+                isActive
+                  ? 'text-white'
+                  : 'text-text-muted hover:text-white'
               }`
             }
           >
-            <Icon className="w-5 h-5" />
-            <span>{label.replace(' Activity', '')}</span>
+            {({ isActive }) => (
+              <>
+                <span
+                  className={`px-3 py-1 rounded-full transition-colors ${
+                    isActive ? 'bg-accent text-white shadow-accent-soft' : ''
+                  }`}
+                >
+                  <Icon className="w-4 h-4" />
+                </span>
+                <span className={isActive ? 'text-accent-light' : ''}>
+                  {label.replace(' Activity', '')}
+                </span>
+              </>
+            )}
           </NavLink>
         ))}
       </nav>

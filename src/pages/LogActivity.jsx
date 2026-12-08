@@ -148,7 +148,7 @@ export default function LogActivity() {
         exit={{ opacity: 0 }}
         transition={{ duration: 0.25 }}
       >
-        <div className="mb-6">
+        <div className="mb-5 sm:mb-6">
           <p className="text-xs font-semibold uppercase tracking-widest text-accent mb-1">
             Daily Logger
           </p>
@@ -159,6 +159,34 @@ export default function LogActivity() {
             Record your sport session and meals—watch smart calorie &amp; macro
             suggestions adapt live.
           </p>
+
+          {/* Compact Live Summary Strip on Mobile/Tablet */}
+          <div className="lg:hidden mt-4 rounded-2xl bg-gradient-to-r from-[#23130c] to-bg-surface border border-accent/35 p-3.5 grid grid-cols-3 gap-2 text-center">
+            <div>
+              <p className="text-[10px] uppercase tracking-wider text-text-muted">
+                Est. Burn
+              </p>
+              <p className="font-heading font-extrabold text-base text-accent">
+                {liveSuggestion.caloriesBurned} kcal
+              </p>
+            </div>
+            <div className="border-x border-white/10">
+              <p className="text-[10px] uppercase tracking-wider text-text-muted">
+                Daily Target
+              </p>
+              <p className="font-heading font-extrabold text-base text-white">
+                {liveSuggestion.targetCalories} kcal
+              </p>
+            </div>
+            <div>
+              <p className="text-[10px] uppercase tracking-wider text-text-muted">
+                Protein Goal
+              </p>
+              <p className="font-heading font-extrabold text-base text-accent-light">
+                {liveSuggestion.proteinTarget}g
+              </p>
+            </div>
+          </div>
         </div>
 
         <form
@@ -168,14 +196,14 @@ export default function LogActivity() {
           {/* Left Form Sections */}
           <div className="lg:col-span-7 xl:col-span-8 space-y-6">
             {/* A) SPORT / ACTIVITY */}
-            <section className="rounded-3xl bg-bg-surface border border-white/10 p-5 sm:p-6 space-y-5">
-              <div className="flex items-center justify-between gap-4 border-b border-white/10 pb-4">
+            <section className="rounded-3xl bg-bg-surface border border-white/10 p-4 sm:p-6 space-y-5">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/10 pb-4">
                 <div className="flex items-center gap-3">
-                  <span className="w-10 h-10 rounded-xl bg-accent/15 text-accent flex items-center justify-center">
+                  <span className="w-10 h-10 rounded-xl bg-accent/15 text-accent flex items-center justify-center shrink-0">
                     <Activity className="w-5 h-5" />
                   </span>
                   <div>
-                    <h2 className="font-heading text-base font-extrabold uppercase text-white">
+                    <h2 className="font-heading text-sm sm:text-base font-extrabold uppercase text-white">
                       A. Sport &amp; Training Session
                     </h2>
                     <p className="text-xs text-text-muted">
@@ -190,7 +218,7 @@ export default function LogActivity() {
                   max={formatDateISO()}
                   onChange={(e) => setLogDate(e.target.value)}
                   aria-label="Log date"
-                  className="min-h-[42px] rounded-xl bg-bg-elevated border border-white/10 focus:border-accent px-3 text-xs sm:text-sm text-white outline-none"
+                  className="w-full sm:w-auto min-h-[44px] rounded-xl bg-bg-elevated border border-white/10 focus:border-accent px-3 text-base sm:text-sm text-white outline-none"
                 />
               </div>
 
@@ -326,14 +354,14 @@ export default function LogActivity() {
             </section>
 
             {/* B) DIET LOG FOR TODAY */}
-            <section className="rounded-3xl bg-bg-surface border border-white/10 p-5 sm:p-6 space-y-5">
-              <div className="flex items-center justify-between gap-4 border-b border-white/10 pb-4">
+            <section className="rounded-3xl bg-bg-surface border border-white/10 p-4 sm:p-6 space-y-5">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/10 pb-4">
                 <div className="flex items-center gap-3">
-                  <span className="w-10 h-10 rounded-xl bg-accent/15 text-accent flex items-center justify-center">
+                  <span className="w-10 h-10 rounded-xl bg-accent/15 text-accent flex items-center justify-center shrink-0">
                     <Utensils className="w-5 h-5" />
                   </span>
                   <div>
-                    <h2 className="font-heading text-base font-extrabold uppercase text-white">
+                    <h2 className="font-heading text-sm sm:text-base font-extrabold uppercase text-white">
                       B. Today’s Diet, Hydration &amp; Sleep
                     </h2>
                     <p className="text-xs text-text-muted">
@@ -342,7 +370,7 @@ export default function LogActivity() {
                   </div>
                 </div>
 
-                <span className="px-3 py-1 rounded-full bg-bg-elevated border border-white/10 text-xs font-bold text-white">
+                <span className="self-start sm:self-auto px-3 py-1.5 rounded-full bg-bg-elevated border border-white/10 text-xs font-bold text-white">
                   Total: <span className="text-accent">{totalCaloriesConsumed}</span> kcal
                 </span>
               </div>

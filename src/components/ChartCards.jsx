@@ -110,16 +110,16 @@ export default function ChartCards({
   }
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+    <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
       {/* 1. Weekly Workout Minutes */}
-      <div className="rounded-3xl bg-bg-surface border border-white/10 p-5 sm:p-6">
+      <div className="rounded-3xl bg-bg-surface border border-white/10 p-4 sm:p-6">
         <div className="mb-4">
           <h3 className="font-heading text-sm font-extrabold uppercase tracking-wide text-white">
             Weekly Workout Minutes
           </h3>
           <p className="text-xs text-text-muted">Active training time over the last 7 days</p>
         </div>
-        <div className="h-64 w-full">
+        <div className="h-52 sm:h-64 w-full">
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={weeklyData}>
               <CartesianGrid stroke="rgba(255,255,255,0.06)" vertical={false} />
@@ -133,14 +133,14 @@ export default function ChartCards({
       </div>
 
       {/* 2. Calories Burned vs Consumed (30 Days) */}
-      <div className="rounded-3xl bg-bg-surface border border-white/10 p-5 sm:p-6">
+      <div className="rounded-3xl bg-bg-surface border border-white/10 p-4 sm:p-6">
         <div className="mb-4">
           <h3 className="font-heading text-sm font-extrabold uppercase tracking-wide text-white">
             Calories Consumed vs Burned (30 Days)
           </h3>
           <p className="text-xs text-text-muted">Daily nutrition intake compared with workout burn</p>
         </div>
-        <div className="h-64 w-full">
+        <div className="h-52 sm:h-64 w-full">
           <ResponsiveContainer width="100%" height="100%">
             <AreaChart data={thirtyDayCalData}>
               <defs>
@@ -177,14 +177,14 @@ export default function ChartCards({
       </div>
 
       {/* 3. Weight Progress Over Time */}
-      <div className="rounded-3xl bg-bg-surface border border-white/10 p-5 sm:p-6">
+      <div className="rounded-3xl bg-bg-surface border border-white/10 p-4 sm:p-6">
         <div className="mb-4">
           <h3 className="font-heading text-sm font-extrabold uppercase tracking-wide text-white">
             Weight Progress (kg)
           </h3>
           <p className="text-xs text-text-muted">Body weight trajectory across logged weigh-ins</p>
         </div>
-        <div className="h-64 w-full">
+        <div className="h-52 sm:h-64 w-full">
           {weightData.length > 0 ? (
             <ResponsiveContainer width="100%" height="100%">
               <LineChart data={weightData}>

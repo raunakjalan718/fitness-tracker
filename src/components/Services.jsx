@@ -120,11 +120,11 @@ export default function Services() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.15 }}
               transition={{ duration: 0.45, delay: idx * 0.06 }}
-              className="snap-start shrink-0 w-[265px] sm:w-[300px] md:w-[320px]"
+              className="snap-start shrink-0 w-[78vw] max-w-[300px] sm:w-[300px] md:w-[320px]"
             >
               <Link
                 to="/signup"
-                className="group relative block h-[270px] sm:h-[300px] rounded-3xl overflow-hidden bg-bg-surface border border-white/10 hover:border-accent/40 transition-all duration-300 hover:-translate-y-1.5"
+                className="group relative block h-[255px] sm:h-[300px] rounded-3xl overflow-hidden bg-bg-surface border border-white/10 hover:border-accent/40 transition-all duration-300 hover:-translate-y-1.5"
               >
                 <ImageWithFallback
                   src={mod.image}

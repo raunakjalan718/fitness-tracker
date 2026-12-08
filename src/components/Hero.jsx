@@ -43,12 +43,12 @@ export default function Hero() {
   return (
     <section
       id="top"
-      className="relative min-h-[92vh] bg-hero-radial pt-28 pb-16 sm:pt-32 sm:pb-20 px-4 sm:px-6 overflow-hidden flex items-center"
+      className="relative min-h-[88svh] sm:min-h-[92vh] bg-hero-radial pt-24 pb-12 sm:pt-32 sm:pb-20 px-4 sm:px-6 overflow-hidden flex items-center"
     >
       {/* Pulsing ambient orange aura behind the athlete */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute right-[4%] top-[18%] w-[360px] h-[360px] sm:w-[540px] sm:h-[540px] rounded-full bg-accent/25 blur-[120px] animate-pulse-glow"
+        className="pointer-events-none absolute right-[4%] top-[18%] w-[320px] h-[320px] sm:w-[540px] sm:h-[540px] rounded-full bg-accent/25 blur-[120px] animate-pulse-glow"
       />
 
       {/* Right-aligned Athlete Hero Image */}
@@ -63,10 +63,10 @@ export default function Hero() {
             src="https://images.unsplash.com/photo-1552674605-db6ffd4facb5?auto=format&fit=crop&w=1200&q=85"
             alt="Runner tracking daily athletic health and performance"
             eager
-            className="w-full h-full object-cover object-top lg:object-center opacity-35 sm:opacity-45 lg:opacity-90 animate-float-slow"
+            className="w-full h-full object-cover object-top lg:object-center opacity-30 sm:opacity-45 lg:opacity-90 animate-float-slow"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#0B0D10] via-[#1a0d08]/75 lg:via-[#1a0d08]/35 to-transparent" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0B0D10] via-transparent to-[#0B0D10]/55" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#0B0D10] via-[#1a0d08]/80 lg:via-[#1a0d08]/35 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#0B0D10] via-[#0B0D10]/20 to-[#0B0D10]/60" />
         </motion.div>
       </div>
 
@@ -79,7 +79,7 @@ export default function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55 }}
             aria-label="Track Your Health & Limits"
-            className="font-heading font-black text-[clamp(2.5rem,6vw,4.5rem)] leading-[1.03] tracking-tight text-white mb-5"
+            className="font-heading font-black text-[clamp(2.15rem,7.2vw,4.5rem)] leading-[1.04] tracking-tight text-white mb-4 sm:mb-5"
           >
             Track Y
             <span
@@ -119,11 +119,11 @@ export default function Hero() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.22 }}
-            className="flex flex-wrap items-center gap-4 sm:gap-6 mb-8"
+            className="flex flex-col sm:flex-row sm:items-center gap-3.5 sm:gap-6 mb-8"
           >
             <Link
               to={user ? '/dashboard' : '/signup'}
-              className="inline-flex items-center gap-2 rounded-full bg-accent hover:bg-accent-light px-7 py-3.5 text-sm sm:text-base font-bold text-white shadow-accent-glow transition-all hover:scale-[1.04] active:scale-[0.97]"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-accent hover:bg-accent-light px-7 py-3.5 text-sm sm:text-base font-bold text-white shadow-accent-glow transition-all hover:scale-[1.04] active:scale-[0.97]"
             >
               <span>{user ? 'Open Dashboard' : 'Start Tracking'}</span>
               <ChevronsRight className="w-5 h-5" />
@@ -132,7 +132,7 @@ export default function Hero() {
             <button
               type="button"
               onClick={() => setVideoOpen(true)}
-              className="inline-flex items-center gap-3 group text-sm sm:text-base font-semibold text-white hover:text-accent-light transition-colors"
+              className="w-full sm:w-auto inline-flex items-center justify-center sm:justify-start gap-3 group text-sm sm:text-base font-semibold text-white hover:text-accent-light transition-colors py-1"
             >
               <span className="w-11 h-11 rounded-full bg-accent group-hover:bg-accent-light flex items-center justify-center shadow-accent-soft transition-transform group-hover:scale-110">
                 <Play className="w-4 h-4 text-white fill-white ml-0.5" />
@@ -184,7 +184,7 @@ export default function Hero() {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.42 }}
-            className="flex flex-wrap gap-2.5 max-w-xl"
+            className="flex flex-wrap gap-2 sm:gap-2.5 max-w-xl"
           >
             {HERO_CHIPS.map((chip) => {
               const isSelected = activeChip === chip;
@@ -193,7 +193,7 @@ export default function Hero() {
                   key={chip}
                   type="button"
                   onClick={() => scrollToModules(chip)}
-                  className={`px-4 py-2 rounded-full text-xs sm:text-sm font-medium border transition-all duration-200 ${
+                  className={`px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full text-xs sm:text-sm font-medium border transition-all duration-200 active:scale-95 ${
                     isSelected
                       ? 'bg-accent/20 border-accent text-white shadow-accent-soft'
                       : 'bg-[#1a110c]/75 border-[#ff4a1c]/35 text-text-muted hover:bg-accent hover:border-accent hover:text-white'

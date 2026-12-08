@@ -61,7 +61,7 @@ export default function WhyChooseUs() {
             transition={{ duration: 0.55 }}
             className="lg:col-span-5"
           >
-            <div className="relative h-[340px] sm:h-[420px] lg:h-full min-h-[400px] rounded-3xl overflow-hidden border border-white/10 bg-bg-surface">
+            <div className="relative h-[260px] sm:h-[380px] lg:h-full lg:min-h-[400px] rounded-3xl overflow-hidden border border-white/10 bg-bg-surface">
               <ImageWithFallback
                 src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=900&q=80"
                 alt="Focused athlete tracking health and daily recovery"
