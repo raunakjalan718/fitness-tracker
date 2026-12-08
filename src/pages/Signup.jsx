@@ -98,7 +98,7 @@ export default function Signup() {
     setSubmitting(true);
     try {
       await updateUserProfile({
-        full_name: fullName.trim() || 'FFL Athlete',
+        full_name: fullName.trim() || 'Vyro Athlete',
         age: Number(age),
         gender,
         height_cm: Number(heightCm),
@@ -112,7 +112,7 @@ export default function Signup() {
         allergies: allergies.trim(),
         onboarding_complete: true,
       });
-      showToast('Profile saved! Welcome to your FFL Dashboard.', 'success');
+      showToast('Profile saved! Welcome to your Vyro Athletics Dashboard.', 'success');
       navigate('/dashboard', { replace: true });
     } catch (err) {
       setError(err.message || 'Could not save profile.');
@@ -153,8 +153,8 @@ export default function Signup() {
           <div className="flex items-center justify-between gap-4 mb-6">
             <div className="flex items-center gap-2">
               <Zap className="w-6 h-6 text-accent fill-accent" />
-              <span className="font-heading font-black text-xl tracking-wider text-white">
-                FFL
+              <span className="font-heading font-black text-base sm:text-lg tracking-wider text-white whitespace-nowrap">
+                VYRO <span className="text-accent">ATHLETICS</span>
               </span>
               {isDemoMode && (
                 <span className="ml-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-accent/15 text-accent-light border border-accent/30">
@@ -212,7 +212,7 @@ export default function Signup() {
                     Create Your <span className="text-accent">Account</span>
                   </h1>
                   <p className="text-sm text-text-muted">
-                    Join FFL to start tracking sports, calories, and recovery.
+                    Join Vyro Athletics to start tracking sports, calories, and recovery.
                   </p>
                 </div>
 

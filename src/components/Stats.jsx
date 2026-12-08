@@ -77,7 +77,7 @@ export default function Stats() {
             YOUR <span className="text-accent">HEALTH</span> JOURNEY STARTS HERE
           </h2>
           <p className="text-sm sm:text-base text-text-muted max-w-2xl leading-relaxed mb-10">
-            FFL Fitness Tracker turns your daily sport activity, diet,
+            Vyro Athletics turns your daily sport activity, diet,
             hydration, and sleep into clear health intelligence. With
             science-backed formulas and live visual analytics, you can monitor
             every habit and stay aligned with your body goals.
@@ -112,7 +112,7 @@ export default function Stats() {
           onClick={() => setTourOpen(true)}
           role="button"
           tabIndex={0}
-          aria-label="Preview FFL Health Tracker workflow"
+          aria-label="Preview Vyro Athletics workflow"
           onKeyDown={(e) => {
             if (e.key === 'Enter' || e.key === ' ') setTourOpen(true);
           }}
@@ -135,18 +135,18 @@ export default function Stats() {
       <Modal
         isOpen={tourOpen}
         onClose={() => setTourOpen(false)}
-        title="Inside FFL Health & Nutrition Engine"
+        title="Inside Vyro Health & Nutrition Engine"
         maxWidth="max-w-xl"
       >
         <div className="space-y-4">
           <ImageWithFallback
             src="https://images.unsplash.com/photo-1540497077202-7c8a3999166f?auto=format&fit=crop&w=1100&q=80"
-            alt="FFL health tracking overview"
+            alt="Vyro Athletics health tracking overview"
             className="w-full h-60 object-cover rounded-2xl border border-white/10"
           />
           <p className="text-sm text-text-muted leading-relaxed">
             Whether you play Football, Cricket, Badminton, Swim, or lift
-            weights, FFL logs your session duration and intensity, computes MET
+            weights, Vyro logs your session duration and intensity, computes MET
             calories burned, and instantly updates your daily calorie, protein,
             carb, fat, and hydration targets.
           </p>

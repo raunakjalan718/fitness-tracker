@@ -211,7 +211,7 @@ export default function Hero() {
       <Modal
         isOpen={videoOpen}
         onClose={() => setVideoOpen(false)}
-        title="FFL Health Tracker Walkthrough"
+        title="Vyro Athletics Walkthrough"
         maxWidth="max-w-2xl"
       >
         <div className="space-y-4">
@@ -227,7 +227,7 @@ export default function Hero() {
                 ALL-IN-ONE HEALTH ENGINE
               </span>
               <h4 className="font-heading font-extrabold text-xl text-white uppercase">
-                How FFL Tracks Your Daily Health
+                How Vyro Tracks Your Daily Health
               </h4>
               <p className="text-sm text-text-muted mt-1">
                 Log any of 15 sports, meals, water intake, and sleep—our

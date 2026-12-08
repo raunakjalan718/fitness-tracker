@@ -44,7 +44,7 @@ export default function WhyChooseUs() {
           className="mb-10"
         >
           <p className="text-xs sm:text-sm font-semibold text-accent mb-2.5">
-            Why FFL Tracker
+            Why Vyro Athletics
           </p>
           <h2 className="font-heading font-extrabold text-[clamp(1.65rem,3.8vw,2.75rem)] uppercase tracking-tight text-white leading-tight max-w-3xl">
             WHY CHOOSE US FOR YOUR{' '}

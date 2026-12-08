@@ -1,4 +1,4 @@
-# ⚡ FFL Fitness Tracker
+# ⚡ Vyro Athletics — Health & Sports Tracker
 
 A modern, dark-athletic Sports & Fitness web application built with **React 18**, **Tailwind CSS v3.4**, **Framer Motion**, **Recharts**, and **Supabase**. Users log daily sport sessions (with sport-specific positions/roles) and nutrition, and receive instant client-side calorie, macronutrient, hydration, and meal plan recommendations tailored to their workout and athletic goal.
 
@@ -139,4 +139,4 @@ If either `VITE_SUPABASE_URL` or `VITE_SUPABASE_ANON_KEY` is missing or empty, `
 
 ---
 
-© 2026 FFL Fitness Tracker — College Project
+© 2026 Vyro Athletics — College Project

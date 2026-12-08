@@ -42,12 +42,12 @@ export default function Navbar() {
           <div className="flex items-center gap-2.5">
             <Link
               to="/"
-              className="flex items-center gap-1.5 group"
-              aria-label="FFL Fitness Tracker Home"
+              className="flex items-center gap-1.5 group shrink-0"
+              aria-label="Vyro Athletics Home"
             >
               <Zap className="w-5 h-5 text-accent fill-accent transition-transform duration-200 group-hover:scale-110" />
-              <span className="font-heading font-black text-lg tracking-wider text-white">
-                FFL
+              <span className="font-heading font-black text-base sm:text-lg tracking-wider text-white whitespace-nowrap">
+                VYRO <span className="text-accent">ATHLETICS</span>
               </span>
             </Link>
             {isDemoMode && (

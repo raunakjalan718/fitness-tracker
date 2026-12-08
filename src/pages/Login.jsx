@@ -43,7 +43,7 @@ export default function Login() {
     setSubmitting(true);
     try {
       await signIn(email, password);
-      showToast('Welcome back to FFL Fitness Tracker!', 'success');
+      showToast('Welcome back to Vyro Athletics!', 'success');
       navigate(redirectTo, { replace: true });
     } catch (err) {
       setError(err.message || 'Unable to sign in. Please check your credentials.');
@@ -97,8 +97,8 @@ export default function Login() {
           <div className="flex items-center justify-between mb-6">
             <Link to="/" className="inline-flex items-center gap-2">
               <Zap className="w-6 h-6 text-accent fill-accent" />
-              <span className="font-heading font-black text-xl tracking-wider text-white">
-                FFL
+              <span className="font-heading font-black text-lg tracking-wider text-white">
+                VYRO <span className="text-accent">ATHLETICS</span>
               </span>
             </Link>
             {isDemoMode && (
@@ -213,7 +213,7 @@ export default function Login() {
           )}
 
           <p className="text-center text-sm text-text-muted mt-6">
-            New to FFL?{' '}
+            New to Vyro Athletics?{' '}
             <Link
               to="/signup"
               className="text-accent hover:text-accent-light font-semibold"

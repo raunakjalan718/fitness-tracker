@@ -12,11 +12,11 @@ export default function Footer() {
             <Link to="/" className="inline-flex items-center gap-2 mb-4">
               <Zap className="w-6 h-6 text-accent fill-accent" />
               <span className="font-heading font-black text-xl tracking-wider text-white">
-                FFL <span className="text-accent">HEALTH TRACKER</span>
+                VYRO <span className="text-accent">ATHLETICS</span>
               </span>
             </Link>
             <p className="text-sm text-text-muted max-w-md leading-relaxed">
-              FFL Fitness Tracker is a smart personal health and sports
+              Vyro Athletics is a smart personal health and sports
               analytics web app—helping users log daily workouts, nutrition,
               hydration, and sleep with instant macro and diet guidance.
             </p>
@@ -94,7 +94,7 @@ export default function Footer() {
         </div>
 
         <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-text-muted">
-          <p>© 2026 FFL Fitness Tracker – College Project</p>
+          <p>© 2026 Vyro Athletics – College Project</p>
           <p>Built with React, Tailwind CSS, Recharts &amp; Supabase</p>
         </div>
       </div>

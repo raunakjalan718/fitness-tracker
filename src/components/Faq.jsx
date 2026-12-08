@@ -4,9 +4,9 @@ import { ChevronDown } from 'lucide-react';
 
 const FAQS = [
   {
-    question: 'How does FFL calculate my daily calorie and macro suggestions?',
+    question: 'How does Vyro Athletics calculate my daily calorie and macro suggestions?',
     answer:
-      'FFL uses the Mifflin-St Jeor equation for your Basal Metabolic Rate (BMR), scales it by your activity level to estimate TDEE, and adds MET-calibrated calories burned from your logged sport. Protein, carbs, and fats adapt to your goal and whether you trained in an endurance or strength discipline.',
+      'Vyro Athletics uses the Mifflin-St Jeor equation for your Basal Metabolic Rate (BMR), scales it by your activity level to estimate TDEE, and adds MET-calibrated calories burned from your logged sport. Protein, carbs, and fats adapt to your goal and whether you trained in an endurance or strength discipline.',
   },
   {
     question: 'Do I need a paid account or external API to run this app?',

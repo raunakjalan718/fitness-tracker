@@ -146,7 +146,7 @@ export default function Profile() {
     heightCm: form.height_cm,
   });
 
-  const initials = (form.full_name || 'FFL')
+  const initials = (form.full_name || 'VA')
     .split(' ')
     .map((p) => p[0])
     .join('')
@@ -208,7 +208,7 @@ export default function Profile() {
                 {AvatarIcon ? <AvatarIcon className="w-9 h-9" /> : initials}
               </div>
               <h2 className="font-heading font-bold text-lg text-white">
-                {form.full_name || 'FFL Athlete'}
+                {form.full_name || 'Vyro Athlete'}
               </h2>
               <p className="text-xs text-text-muted mt-0.5">{user?.email}</p>
               <div className="mt-4 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-bg-elevated border border-white/10 text-xs font-semibold text-white">

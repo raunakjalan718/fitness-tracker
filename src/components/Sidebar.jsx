@@ -62,11 +62,11 @@ export default function Sidebar() {
             </div>
             {!collapsed && (
               <div className="min-w-0">
-                <span className="font-heading font-black text-base tracking-wider text-white block leading-none">
-                  FFL
+                <span className="font-heading font-black text-sm tracking-wider text-white block leading-none">
+                  VYRO
                 </span>
-                <span className="text-[10px] text-text-muted uppercase tracking-widest">
-                  Tracker
+                <span className="text-[10px] text-accent uppercase tracking-widest font-semibold">
+                  Athletics
                 </span>
               </div>
             )}
@@ -170,8 +170,8 @@ export default function Sidebar() {
           <span className="w-8 h-8 rounded-xl bg-accent/15 border border-accent/30 flex items-center justify-center">
             <Zap className="w-4 h-4 text-accent fill-accent" />
           </span>
-          <span className="font-heading font-black text-base text-white tracking-wider">
-            FFL
+          <span className="font-heading font-black text-sm sm:text-base text-white tracking-wider whitespace-nowrap">
+            VYRO <span className="text-accent">ATHLETICS</span>
           </span>
         </Link>
 

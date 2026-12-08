@@ -81,7 +81,7 @@ export default function Services() {
 
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-10">
             <p className="text-sm sm:text-base text-text-muted max-w-xl leading-relaxed">
-              FFL combines sport-specific energy tracking with automated meal
+              Vyro Athletics combines sport-specific energy tracking with automated meal
               and macro planning. Every module works together inside your
               browser to turn daily logs into clear, measurable progress.
             </p>
