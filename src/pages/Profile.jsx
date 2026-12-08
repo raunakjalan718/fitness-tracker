@@ -132,9 +132,13 @@ export default function Profile() {
   };
 
   const handleLogout = async () => {
-    await signOut();
-    showToast('Logged out successfully', 'info');
-    navigate('/');
+    try {
+      navigate('/', { replace: true });
+      await signOut();
+      showToast('Logged out successfully', 'info');
+    } catch (err) {
+      showToast(err.message || 'Logout failed', 'error');
+    }
   };
 
   const bmi = calculateBMI({

@@ -29,9 +29,9 @@ export default function Sidebar() {
 
   const handleLogout = async () => {
     try {
+      navigate('/', { replace: true });
       await signOut();
       showToast('Signed out successfully', 'info');
-      navigate('/');
     } catch (err) {
       showToast(err.message || 'Logout failed', 'error');
     }
