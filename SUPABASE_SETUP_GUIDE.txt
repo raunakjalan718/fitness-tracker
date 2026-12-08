@@ -1,0 +1,107 @@
+
+
+5. Next, go to: Authentication -> URL Configuration.
+6. Set "Site URL" to:
+   http://localhost:5173
+   (After deploying to Vercel, update this to your Vercel URL, e.g.
+    https://ffl-fitness.vercel.app)
+7. Under "Redirect URLs", click "Add URL" and add:
+   - http://localhost:5173/**
+   - https://your-vercel-app.vercel.app/**   (add once deployed)
+8. Click "Save".
+
+
+--------------------------------------------------------------------------------
+STEP 4: GET YOUR PROJECT URL AND ANON PUBLIC KEY
+--------------------------------------------------------------------------------
+1. In the left sidebar, click "Project Settings" (gear icon at bottom) -> "API"
+   (or "Data API" / "API Keys" depending on Supabase UI version).
+2. Copy these two values:
+   - Project URL        (looks like: https://abcdefghijklm.supabase.co)
+   - anon public key    (long JWT/publishable key under "Project API keys")
+
+   NOTE: NEVER use the "service_role" / secret key in frontend code! Only use
+   the public "anon" key. Row Level Security (RLS) protects every user's data.
+
+
+--------------------------------------------------------------------------------
+STEP 5: CONNECT SUPABASE TO YOUR LOCAL PROJECT
+--------------------------------------------------------------------------------
+1. Open the project folder:
+   c:\Users\ASUS\Documents\fitness_web\fitness-tracker\
+2. Create a new file named ".env" (exact filename, with the leading dot) right
+   next to package.json and .env.example.
+   (In PowerShell, you can run:  Copy-Item .env.example .env )
+3. Open ".env" and replace the placeholder values with your real Supabase keys:
+
+   VITE_SUPABASE_URL=https://YOUR_ACTUAL_PROJECT_ID.supabase.co
+   VITE_SUPABASE_ANON_KEY=YOUR_ACTUAL_ANON_PUBLIC_KEY
+
+   (No quotes around values, no trailing spaces.)
+
+4. Note how your app automatically switches out of Demo Mode:
+   - File: src/lib/supabaseClient.js
+   - When VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY are present and valid,
+     `isDemoMode` becomes `false`, and `supabase` initializes via `createClient`.
+   - All data calls in src/services/dataService.js will now read/write directly
+     to your Supabase PostgreSQL tables instead of localStorage.
+
+5. Restart your Vite dev server so Vite loads the new .env variables:
+   - Press Ctrl+C in the terminal if the dev server is running.
+   - Run:
+       cd fitness-tracker
+       npm run dev
+
+6. Open http://localhost:5173/ in your browser:
+   - Notice the "Demo Mode" badge is now GONE from the navbar!
+   - Go to /signup, create a real account (e.g., your email + password >= 6 chars),
+     and complete Step 2 (Athlete Onboarding).
+   - You will land on /dashboard.
+   - Click the "Load demo data into my account" button at the top of the
+     Dashboard to populate 30 days of realistic workout, diet, and weight logs
+     into your Supabase tables for charts and testing!
+   - Check Supabase -> Table Editor to see your live rows stored in Postgres.
+
+
+--------------------------------------------------------------------------------
+STEP 6: CONNECT SUPABASE ON VERCEL (PRODUCTION DEPLOYMENT)
+--------------------------------------------------------------------------------
+1. Push your project to GitHub (NOTE: .env is already in .gitignore so your
+   keys will NOT be pushed to GitHub).
+2. Go to https://vercel.com -> Add New -> Project -> Import your GitHub repo.
+3. Configure settings:
+   - Framework Preset: Vite
+   - Root Directory:   fitness-tracker   (if your repo root contains that folder)
+   - Build Command:    npm run build
+   - Output Directory: dist
+4. Expand "Environment Variables" and add BOTH variables:
+   - Key: VITE_SUPABASE_URL       Value: https://YOUR_PROJECT_ID.supabase.co
+   - Key: VITE_SUPABASE_ANON_KEY  Value: YOUR_ANON_PUBLIC_KEY
+5. Click "Deploy".
+6. Once deployed, copy your Vercel URL (e.g. https://ffl-fitness.vercel.app)
+   and add it in Supabase -> Authentication -> URL Configuration:
+   - Site URL:      https://ffl-fitness.vercel.app
+   - Redirect URLs: https://ffl-fitness.vercel.app/**
+
+
+--------------------------------------------------------------------------------
+TROUBLESHOOTING CHECKLIST
+--------------------------------------------------------------------------------
+1. "Demo Mode" badge still shows after creating .env:
+   - Make sure the file is named `.env` (not `.env.txt`) inside `fitness-tracker/`.
+   - Make sure you restarted `npm run dev` after editing `.env`.
+   - Ensure you replaced `your-project-id` and `your-anon-public-key-here`.
+
+2. Signup succeeds, but user isn't logged in / gets "Email not confirmed":
+   - Go to Supabase -> Authentication -> Providers -> Email -> turn OFF
+     "Confirm email", save, and delete the unconfirmed test user in
+     Authentication -> Users before trying again.
+
+3. "new row violates row-level security policy" error:
+   - Re-run Section 5 of the SQL script above in the SQL Editor so all
+     SELECT / INSERT / UPDATE / DELETE policies are created.
+
+4. 404 error when refreshing /dashboard or /log on Vercel:
+   - Ensure `vercel.json` is present in the deployed root directory with:
+     { "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }] }
+================================================================================
